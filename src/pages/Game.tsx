@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GameProvider, useGame } from '../context/GameContext';
@@ -303,7 +302,11 @@ const GameCanvas: React.FC = () => {
           gameState.wave.zombieTypes.runner + 
           gameState.wave.zombieTypes.tank;
         
-        if (activeZombiesCount < 20 && activeZombiesCount < waveTotalZombies) {
+        console.log('Active zombies:', activeZombiesCount);
+        console.log('Wave total zombies:', waveTotalZombies);
+        console.log('Wave zombie types:', gameState.wave.zombieTypes);
+        
+        if (activeZombiesCount < 20 && gameState.wave.zombieTypes.basic + gameState.wave.zombieTypes.runner + gameState.wave.zombieTypes.tank > 0) {
           // Pick a random spawn point
           const availableSpawnPoints = gameState.spawnPoints.filter(
             sp => now - sp.lastSpawned > 1000
@@ -323,84 +326,88 @@ const GameCanvas: React.FC = () => {
             
             // Weighted random selection
             const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-            let random = Math.random() * totalWeight;
-            
-            for (let i = 0; i < types.length; i++) {
-              if (random < weights[i]) {
-                zombieType = types[i] as 'basic' | 'runner' | 'tank';
-                break;
+            if (totalWeight > 0) {
+              let random = Math.random() * totalWeight;
+              
+              for (let i = 0; i < types.length; i++) {
+                if (random < weights[i] && weights[i] > 0) {
+                  zombieType = types[i] as 'basic' | 'runner' | 'tank';
+                  break;
+                }
+                random -= weights[i];
               }
-              random -= weights[i];
-            }
-            
-            // Create zombie based on type
-            let zombieConfig = {
-              width: 30,
-              height: 30,
-              speed: 80,
-              health: 20,
-              maxHealth: 20,
-              damage: 10,
-              attackCooldown: 1000,
-            };
-            
-            if (zombieType === 'runner') {
-              zombieConfig = {
-                ...zombieConfig,
-                width: 25,
-                height: 25,
-                speed: 140,
-                health: 10,
-                maxHealth: 10,
-                damage: 5,
-                attackCooldown: 800,
+              
+              // Create zombie based on type
+              let zombieConfig = {
+                width: 30,
+                height: 30,
+                speed: 80,
+                health: 20,
+                maxHealth: 20,
+                damage: 10,
+                attackCooldown: 1000,
               };
-            } else if (zombieType === 'tank') {
-              zombieConfig = {
-                ...zombieConfig,
-                width: 40,
-                height: 40,
-                speed: 50,
-                health: 60,
-                maxHealth: 60,
-                damage: 20,
-                attackCooldown: 1500,
-              };
+              
+              if (zombieType === 'runner') {
+                zombieConfig = {
+                  ...zombieConfig,
+                  width: 25,
+                  height: 25,
+                  speed: 140,
+                  health: 10,
+                  maxHealth: 10,
+                  damage: 5,
+                  attackCooldown: 800,
+                };
+              } else if (zombieType === 'tank') {
+                zombieConfig = {
+                  ...zombieConfig,
+                  width: 40,
+                  height: 40,
+                  speed: 50,
+                  health: 60,
+                  maxHealth: 60,
+                  damage: 20,
+                  attackCooldown: 1500,
+                };
+              }
+              
+              console.log('Spawning zombie:', zombieType, 'at', spawnPoint.x, spawnPoint.y);
+              
+              // Spawn the zombie
+              dispatch({
+                type: 'ADD_ZOMBIE',
+                payload: {
+                  id: nanoid(),
+                  type: zombieType,
+                  x: spawnPoint.x,
+                  y: spawnPoint.y,
+                  ...zombieConfig,
+                  direction: 0,
+                  lastAttack: 0,
+                },
+              });
+              
+              // Update spawn point last spawned time
+              dispatch({
+                type: 'UPDATE_SPAWN_POINT',
+                payload: {
+                  id: spawnPoint.id,
+                  lastSpawned: now,
+                },
+              });
+              
+              // Update wave zombie counts
+              const updatedTypes = { ...gameState.wave.zombieTypes };
+              updatedTypes[zombieType] -= 1;
+              
+              dispatch({
+                type: 'UPDATE_WAVE',
+                payload: {
+                  zombieTypes: updatedTypes,
+                },
+              });
             }
-            
-            // Spawn the zombie
-            dispatch({
-              type: 'ADD_ZOMBIE',
-              payload: {
-                id: nanoid(),
-                type: zombieType,
-                x: spawnPoint.x,
-                y: spawnPoint.y,
-                ...zombieConfig,
-                direction: 0,
-                lastAttack: 0,
-              },
-            });
-            
-            // Update spawn point last spawned time
-            dispatch({
-              type: 'UPDATE_SPAWN_POINT',
-              payload: {
-                id: spawnPoint.id,
-                lastSpawned: now,
-              },
-            });
-            
-            // Update wave zombie counts
-            const updatedTypes = { ...gameState.wave.zombieTypes };
-            updatedTypes[zombieType] -= 1;
-            
-            dispatch({
-              type: 'UPDATE_WAVE',
-              payload: {
-                zombieTypes: updatedTypes,
-              },
-            });
           }
         }
         

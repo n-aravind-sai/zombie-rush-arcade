@@ -514,29 +514,39 @@ const gameReducer = (state: GameState, action: GameAction): GameState => {
         },
       };
     case 'START_WAVE':
+      const waveNumber = state.wave.number;
+      const basicCount = Math.floor(5 + waveNumber * 2);
+      const runnerCount = Math.max(0, Math.floor(waveNumber - 2) * 2);
+      const tankCount = Math.max(0, Math.floor((waveNumber - 4) / 2));
+      
+      console.log(`Starting wave ${waveNumber} with ${basicCount} basic, ${runnerCount} runner, ${tankCount} tank zombies`);
+      
       return {
         ...state,
         wave: {
           ...state.wave,
           started: true,
           completed: false,
+          zombieTypes: {
+            basic: basicCount,
+            runner: runnerCount,
+            tank: tankCount,
+          },
         },
       };
+      
     case 'COMPLETE_WAVE': {
       const newWaveNumber = state.wave.number + 1;
-      const basicCount = Math.floor(5 + newWaveNumber * 2);
-      const runnerCount = Math.max(0, Math.floor(newWaveNumber - 2) * 2);
-      const tankCount = Math.max(0, Math.floor((newWaveNumber - 4) / 2));
       
       return {
         ...state,
         wave: {
           number: newWaveNumber,
-          zombieCount: basicCount + runnerCount + tankCount,
+          zombieCount: 0, // This will be set in START_WAVE
           zombieTypes: {
-            basic: basicCount,
-            runner: runnerCount,
-            tank: tankCount,
+            basic: 0,
+            runner: 0,
+            tank: 0,
           },
           duration: 30000, // 30 seconds
           started: false,

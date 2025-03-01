@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GameProvider, useGame } from '../context/GameContext';
@@ -51,7 +52,7 @@ const GameCanvas: React.FC = () => {
       }
     };
 
-    // Set up obstacle positions
+    // Set up obstacle positions with unique IDs
     const obstacles = [
       { id: nanoid(), x: 100, y: 100, width: 100, height: 100 },
       { id: nanoid(), x: window.innerWidth - 200, y: 100, width: 100, height: 100 },
@@ -306,7 +307,8 @@ const GameCanvas: React.FC = () => {
         console.log('Wave total zombies:', waveTotalZombies);
         console.log('Wave zombie types:', gameState.wave.zombieTypes);
         
-        if (activeZombiesCount < 20 && gameState.wave.zombieTypes.basic + gameState.wave.zombieTypes.runner + gameState.wave.zombieTypes.tank > 0) {
+        // Fixed zombie spawning conditions - ensure we have zombies to spawn and limit the active count
+        if (waveTotalZombies > 0 && activeZombiesCount < 10) {
           // Pick a random spawn point
           const availableSpawnPoints = gameState.spawnPoints.filter(
             sp => now - sp.lastSpawned > 1000
@@ -374,14 +376,17 @@ const GameCanvas: React.FC = () => {
               
               console.log('Spawning zombie:', zombieType, 'at', spawnPoint.x, spawnPoint.y);
               
-              // Spawn the zombie
+              // Generate unique ID for each zombie
+              const zombieId = `zombie-${nanoid()}`;
+              
+              // Spawn the zombie with corrected positioning
               dispatch({
                 type: 'ADD_ZOMBIE',
                 payload: {
-                  id: nanoid(),
+                  id: zombieId,
                   type: zombieType,
-                  x: spawnPoint.x,
-                  y: spawnPoint.y,
+                  x: spawnPoint.x - zombieConfig.width / 2, // Center at spawn point
+                  y: spawnPoint.y - zombieConfig.height / 2,
                   ...zombieConfig,
                   direction: 0,
                   lastAttack: 0,
@@ -507,8 +512,8 @@ const GameCanvas: React.FC = () => {
           />
         ))}
 
-        {/* Zombies */}
-        {gameState.zombies.map(zombie => (
+        {/* Zombies - Make sure this renders correctly */}
+        {gameState.zombies.length > 0 && gameState.zombies.map(zombie => (
           <Zombie key={zombie.id} zombie={zombie} />
         ))}
 

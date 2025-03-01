@@ -8,7 +8,7 @@ interface ZombieProps {
 
 const Zombie: React.FC<ZombieProps> = ({ zombie }) => {
   const { gameState, dispatch } = useGame();
-  const [lastMoveTime, setLastMoveTime] = useState(0);
+  const [lastMoveTime, setLastMoveTime] = useState(Date.now());
   const moveInterval = 1000 / 60; // 60 FPS
 
   // Zombie movement logic
@@ -126,6 +126,8 @@ const Zombie: React.FC<ZombieProps> = ({ zombie }) => {
         height: `${zombie.height}px`,
         backgroundColor: zombieColor,
         transform: `rotate(${zombie.direction}rad)`,
+        zIndex: 20, // Ensure zombies render above other elements
+        borderRadius: '50%', // Make zombies circular
       }}
     >
       {/* Health bar */}

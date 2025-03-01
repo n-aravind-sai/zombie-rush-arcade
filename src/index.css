@@ -1,164 +1,78 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 222 47% 11%;
-    --foreground: 0 0% 98%;
-
-    --card: 214 50% 10%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 214 50% 10%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 33% 18%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 217 33% 18%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 217 33% 18%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 213 27% 84%;
-    --sidebar-background: 240 6% 10%;
-    --sidebar-foreground: 240 5% 96%;
-    --sidebar-primary: 224 76% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 4% 16%;
-    --sidebar-accent-foreground: 240 5% 96%;
-    --sidebar-border: 240 4% 16%;
-    --sidebar-ring: 217 91% 60%;
-
-    --radius: 0.5rem;
-  }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
 
-  body {
-    @apply bg-game-bg text-foreground overflow-hidden;
-    user-select: none;
-  }
+#root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
 
-  /* Game specific styles */
-  .game-container {
-    touch-action: none;
-  }
+/* Add or update game-specific styles */
+.zombie {
+  z-index: 20;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
 
-  .pixel-art {
-    image-rendering: pixelated;
-  }
+.obstacle {
+  position: absolute;
+  background-color: #334155;
+  border: 1px solid #475569;
+  z-index: 10;
+}
 
-  .bullet {
-    @apply absolute bg-white rounded-full w-2 h-2 transition-transform duration-75;
-  }
+.blood-splatter {
+  position: absolute;
+  background-color: #EF4444;
+  border-radius: 50%;
+  z-index: 5;
+  opacity: 0.7;
+}
 
-  .zombie {
-    @apply absolute transition-transform duration-200;
-  }
+.bullet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  z-index: 15;
+}
 
-  .player {
-    @apply absolute transition-transform duration-100;
-  }
+.pickup {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 15;
+  animation: pulse 1.5s infinite;
+}
 
-  .health-bar {
-    @apply h-2 bg-game-health rounded-full transition-all duration-300;
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
   }
-
-  .ammo-counter {
-    @apply text-game-ammo font-bold transition-all duration-300;
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
   }
-
-  .weapon-item {
-    @apply transition-all duration-200 hover:scale-105;
-  }
-
-  .score-counter {
-    @apply text-game-score font-bold transition-all duration-300;
-  }
-
-  .wave-counter {
-    @apply font-bold transition-all duration-300;
-  }
-
-  .game-timer {
-    @apply font-bold transition-all duration-300;
-  }
-
-  .damage-indicator {
-    @apply absolute pointer-events-none animate-fade-out text-game-health font-bold;
-  }
-
-  .game-over-overlay {
-    @apply fixed inset-0 bg-black/70 flex items-center justify-center z-50;
-  }
-
-  .game-over-panel {
-    @apply bg-card p-8 rounded-lg max-w-md w-full animate-zoom-in;
-  }
-
-  .game-pause-overlay {
-    @apply fixed inset-0 bg-black/70 flex items-center justify-center z-50;
-  }
-
-  .game-pause-panel {
-    @apply bg-card p-8 rounded-lg max-w-md w-full animate-zoom-in;
-  }
-
-  .blood-splatter {
-    @apply absolute bg-game-health rounded-full opacity-70 pointer-events-none;
-  }
-
-  .menu-container {
-    perspective: 1000px;
-  }
-
-  .menu-panel {
-    @apply bg-card rounded-lg shadow-lg p-8 w-full max-w-md transform transition-all duration-500;
-    transform-style: preserve-3d;
-  }
-
-  .menu-title {
-    @apply text-4xl font-bold mb-6 text-primary;
-  }
-
-  .menu-button {
-    @apply w-full py-3 px-4 mb-4 rounded-md font-medium transition-all duration-300;
-    backdrop-filter: blur(10px);
-  }
-
-  .menu-button:hover {
-    @apply transform scale-105;
-  }
-
-  .arena {
-    @apply relative w-full h-full bg-game-bg overflow-hidden;
-  }
-
-  .obstacle {
-    @apply absolute bg-card rounded border border-secondary/20;
-  }
-
-  .spawn-point {
-    @apply absolute rounded-full opacity-0;
-  }
-
-  .pickup {
-    @apply absolute rounded-full animate-pulse;
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
   }
 }

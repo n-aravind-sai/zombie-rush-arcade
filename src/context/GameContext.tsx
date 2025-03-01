@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useEffect, useReducer, useState } from 'react';
 
 // Game types
@@ -132,9 +131,11 @@ type GameAction =
   | { type: 'FIRE_WEAPON' }
   | { type: 'ADD_AMMO', payload: { weaponType: WeaponType; amount: number } }
   | { type: 'ADD_ZOMBIE', payload: Zombie }
+  | { type: 'UPDATE_ZOMBIE', payload: { id: string } & Partial<Zombie> }
   | { type: 'DAMAGE_ZOMBIE', payload: { id: string; damage: number } }
   | { type: 'REMOVE_ZOMBIE', payload: { id: string } }
   | { type: 'ADD_BULLET', payload: Bullet }
+  | { type: 'UPDATE_BULLET', payload: { id: string } & Partial<Bullet> }
   | { type: 'REMOVE_BULLET', payload: { id: string } }
   | { type: 'ADD_PICKUP', payload: Pickup }
   | { type: 'REMOVE_PICKUP', payload: { id: string } }
@@ -142,7 +143,10 @@ type GameAction =
   | { type: 'UPDATE_WAVE', payload: Partial<Wave> }
   | { type: 'START_WAVE' }
   | { type: 'COMPLETE_WAVE' }
-  | { type: 'UPDATE_TIMER', payload: { delta: number } };
+  | { type: 'UPDATE_TIMER', payload: { delta: number } }
+  | { type: 'ADD_OBSTACLE', payload: Obstacle }
+  | { type: 'ADD_SPAWN_POINT', payload: SpawnPoint }
+  | { type: 'UPDATE_SPAWN_POINT', payload: { id: string } & Partial<SpawnPoint> };
 
 // Initial state
 const initialWeapons: Weapon[] = [
@@ -420,6 +424,23 @@ const gameReducer = (state: GameState, action: GameAction): GameState => {
         ...state,
         zombies: [...state.zombies, action.payload],
       };
+    case 'UPDATE_ZOMBIE': {
+      const { id } = action.payload;
+      const updatedZombies = state.zombies.map(zombie => {
+        if (zombie.id === id) {
+          return {
+            ...zombie,
+            ...action.payload,
+          };
+        }
+        return zombie;
+      });
+      
+      return {
+        ...state,
+        zombies: updatedZombies,
+      };
+    }
     case 'DAMAGE_ZOMBIE': {
       const { id, damage } = action.payload;
       const updatedZombies = state.zombies.map(zombie => {
@@ -447,6 +468,23 @@ const gameReducer = (state: GameState, action: GameAction): GameState => {
         ...state,
         bullets: [...state.bullets, action.payload],
       };
+    case 'UPDATE_BULLET': {
+      const { id } = action.payload;
+      const updatedBullets = state.bullets.map(bullet => {
+        if (bullet.id === id) {
+          return {
+            ...bullet,
+            ...action.payload,
+          };
+        }
+        return bullet;
+      });
+      
+      return {
+        ...state,
+        bullets: updatedBullets,
+      };
+    }
     case 'REMOVE_BULLET':
       return {
         ...state,
@@ -523,6 +561,33 @@ const gameReducer = (state: GameState, action: GameAction): GameState => {
         ...state,
         timer: newTimer,
         lastTick: Date.now(),
+      };
+    }
+    case 'ADD_OBSTACLE':
+      return {
+        ...state,
+        obstacles: [...state.obstacles, action.payload],
+      };
+    case 'ADD_SPAWN_POINT':
+      return {
+        ...state,
+        spawnPoints: [...state.spawnPoints, action.payload],
+      };
+    case 'UPDATE_SPAWN_POINT': {
+      const { id } = action.payload;
+      const updatedSpawnPoints = state.spawnPoints.map(spawnPoint => {
+        if (spawnPoint.id === id) {
+          return {
+            ...spawnPoint,
+            ...action.payload,
+          };
+        }
+        return spawnPoint;
+      });
+      
+      return {
+        ...state,
+        spawnPoints: updatedSpawnPoints,
       };
     }
     default:

@@ -1,92 +1,47 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 222 47% 11%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 214 50% 10%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 214 50% 10%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 222 47% 11%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 217 33% 18%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 213 27% 84%;
+    --sidebar-background: 240 6% 10%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 16%;
+    --sidebar-ring: 217 91% 60%;
 
     --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
@@ -96,6 +51,114 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-game-bg text-foreground overflow-hidden;
+    user-select: none;
+  }
+
+  /* Game specific styles */
+  .game-container {
+    touch-action: none;
+  }
+
+  .pixel-art {
+    image-rendering: pixelated;
+  }
+
+  .bullet {
+    @apply absolute bg-white rounded-full w-2 h-2 transition-transform duration-75;
+  }
+
+  .zombie {
+    @apply absolute transition-transform duration-200;
+  }
+
+  .player {
+    @apply absolute transition-transform duration-100;
+  }
+
+  .health-bar {
+    @apply h-2 bg-game-health rounded-full transition-all duration-300;
+  }
+
+  .ammo-counter {
+    @apply text-game-ammo font-bold transition-all duration-300;
+  }
+
+  .weapon-item {
+    @apply transition-all duration-200 hover:scale-105;
+  }
+
+  .score-counter {
+    @apply text-game-score font-bold transition-all duration-300;
+  }
+
+  .wave-counter {
+    @apply font-bold transition-all duration-300;
+  }
+
+  .game-timer {
+    @apply font-bold transition-all duration-300;
+  }
+
+  .damage-indicator {
+    @apply absolute pointer-events-none animate-fade-out text-game-health font-bold;
+  }
+
+  .game-over-overlay {
+    @apply fixed inset-0 bg-black/70 flex items-center justify-center z-50;
+  }
+
+  .game-over-panel {
+    @apply bg-card p-8 rounded-lg max-w-md w-full animate-zoom-in;
+  }
+
+  .game-pause-overlay {
+    @apply fixed inset-0 bg-black/70 flex items-center justify-center z-50;
+  }
+
+  .game-pause-panel {
+    @apply bg-card p-8 rounded-lg max-w-md w-full animate-zoom-in;
+  }
+
+  .blood-splatter {
+    @apply absolute bg-game-health rounded-full opacity-70 pointer-events-none;
+  }
+
+  .menu-container {
+    perspective: 1000px;
+  }
+
+  .menu-panel {
+    @apply bg-card rounded-lg shadow-lg p-8 w-full max-w-md transform transition-all duration-500;
+    transform-style: preserve-3d;
+  }
+
+  .menu-title {
+    @apply text-4xl font-bold mb-6 text-primary;
+  }
+
+  .menu-button {
+    @apply w-full py-3 px-4 mb-4 rounded-md font-medium transition-all duration-300;
+    backdrop-filter: blur(10px);
+  }
+
+  .menu-button:hover {
+    @apply transform scale-105;
+  }
+
+  .arena {
+    @apply relative w-full h-full bg-game-bg overflow-hidden;
+  }
+
+  .obstacle {
+    @apply absolute bg-card rounded border border-secondary/20;
+  }
+
+  .spawn-point {
+    @apply absolute rounded-full opacity-0;
+  }
+
+  .pickup {
+    @apply absolute rounded-full animate-pulse;
   }
 }

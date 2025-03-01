@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GameProvider, useGame } from '../context/GameContext';
@@ -53,26 +54,26 @@ const GameCanvas: React.FC = () => {
 
     // Set up obstacle positions
     const obstacles = [
-      { id: 'obstacle-1', x: 100, y: 100, width: 100, height: 100 },
-      { id: 'obstacle-2', x: window.innerWidth - 200, y: 100, width: 100, height: 100 },
-      { id: 'obstacle-3', x: 100, y: window.innerHeight - 200, width: 100, height: 100 },
-      { id: 'obstacle-4', x: window.innerWidth - 200, y: window.innerHeight - 200, width: 100, height: 100 },
-      { id: 'obstacle-5', x: window.innerWidth / 2 - 150, y: window.innerHeight / 2 - 200, width: 75, height: 150 },
-      { id: 'obstacle-6', x: window.innerWidth / 2 + 75, y: window.innerHeight / 2 - 200, width: 75, height: 150 },
-      { id: 'obstacle-7', x: window.innerWidth / 2 - 150, y: window.innerHeight / 2 + 50, width: 75, height: 150 },
-      { id: 'obstacle-8', x: window.innerWidth / 2 + 75, y: window.innerHeight / 2 + 50, width: 75, height: 150 },
+      { id: nanoid(), x: 100, y: 100, width: 100, height: 100 },
+      { id: nanoid(), x: window.innerWidth - 200, y: 100, width: 100, height: 100 },
+      { id: nanoid(), x: 100, y: window.innerHeight - 200, width: 100, height: 100 },
+      { id: nanoid(), x: window.innerWidth - 200, y: window.innerHeight - 200, width: 100, height: 100 },
+      { id: nanoid(), x: window.innerWidth / 2 - 150, y: window.innerHeight / 2 - 200, width: 75, height: 150 },
+      { id: nanoid(), x: window.innerWidth / 2 + 75, y: window.innerHeight / 2 - 200, width: 75, height: 150 },
+      { id: nanoid(), x: window.innerWidth / 2 - 150, y: window.innerHeight / 2 + 50, width: 75, height: 150 },
+      { id: nanoid(), x: window.innerWidth / 2 + 75, y: window.innerHeight / 2 + 50, width: 75, height: 150 },
     ];
 
     // Set up spawn points
     const spawnPoints = [
-      { id: 'spawn-1', x: 0, y: 0, lastSpawned: 0 },
-      { id: 'spawn-2', x: window.innerWidth, y: 0, lastSpawned: 0 },
-      { id: 'spawn-3', x: 0, y: window.innerHeight, lastSpawned: 0 },
-      { id: 'spawn-4', x: window.innerWidth, y: window.innerHeight, lastSpawned: 0 },
-      { id: 'spawn-5', x: window.innerWidth / 2, y: 0, lastSpawned: 0 },
-      { id: 'spawn-6', x: window.innerWidth / 2, y: window.innerHeight, lastSpawned: 0 },
-      { id: 'spawn-7', x: 0, y: window.innerHeight / 2, lastSpawned: 0 },
-      { id: 'spawn-8', x: window.innerWidth, y: window.innerHeight / 2, lastSpawned: 0 },
+      { id: nanoid(), x: 0, y: 0, lastSpawned: 0 },
+      { id: nanoid(), x: window.innerWidth, y: 0, lastSpawned: 0 },
+      { id: nanoid(), x: 0, y: window.innerHeight, lastSpawned: 0 },
+      { id: nanoid(), x: window.innerWidth, y: window.innerHeight, lastSpawned: 0 },
+      { id: nanoid(), x: window.innerWidth / 2, y: 0, lastSpawned: 0 },
+      { id: nanoid(), x: window.innerWidth / 2, y: window.innerHeight, lastSpawned: 0 },
+      { id: nanoid(), x: 0, y: window.innerHeight / 2, lastSpawned: 0 },
+      { id: nanoid(), x: window.innerWidth, y: window.innerHeight / 2, lastSpawned: 0 },
     ];
 
     // Setup game
